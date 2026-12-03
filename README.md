@@ -1,6 +1,6 @@
 # HarbourNova project website
 
-Website update: **November 10, 2026**.
+Website update: **December 2, 2026**.
 
 A responsive, pre-release project website for **https://harbournova.org/**,
 hosted through the `harbournova/website` GitHub repository. The site is static
@@ -14,17 +14,21 @@ HN Web Framework release is available yet.
 
 ## Changes in this update
 
-- The homepage lists all six documents in the public `design/` directory, with
+- The homepage lists all nine documents in the public `design/` directory, with
   a direct GitHub link and a short topic description for each.
-- The list covers the build toolset and editor integration, Number, temporal
-  data types, Local SQL, multiple return values, and Tensors.
+- The list covers Agent Skills, the build toolset and editor integration,
+  HNTest, Number, temporal data types, Local SQL, multiple return values,
+  Tensors, and the post-Beta native performance direction.
+- Three reading cards were added for Agent Skills, HNTest, and post-Beta
+  native performance. Their descriptions summarize the design documents
+  without making new implementation or release-status claims.
 - The build toolset entry includes hnmake, VS Code/VSCodium build controls,
   the project tree, and the graphical Project Editor with HN Web Foundation.
 - The main navigation on all three pages and the homepage introduction link
   to the design-document section. The Development section also links directly
   to the public design directory.
 - The list uses the site's existing responsive reading-card layout.
-- The site checker includes the design directory and all six document URLs;
+- The site checker includes the design directory and all nine document URLs;
   the delivery manifest records the updated file hashes.
 
 The existing artwork, domain configuration, page structure, and pre-release
@@ -37,10 +41,11 @@ This update was prepared from the website repository's `main` branch:
 
 ```text
 Repository: https://github.com/harbournova/website
-Commit: d25252ac811f8a6e68b78144b873fddefc27a557
+Commit: bad850ce8fa1f0cff5fadfc0ad26a69d9f2cad48
 ```
 
-The fetched files were checked against their Git blob hashes before editing.
+The four updated source files were checked against their Git blob hashes
+before editing.
 
 ## Maintaining the design-document list
 
