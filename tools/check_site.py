@@ -29,6 +29,7 @@ EXTERNAL_LINKS = {
     'https://github.com/harbournova/harbournova/tree/main/design',
     'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Agent_Skills_Developer_Overview.md',
     'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Build_Toolset_Developer_Overview.md',
+    'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Classes.md',
     'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Number_Data_Type.md',
     'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Temporal_Data_Types_Developer_Overview.md',
     'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HNTest_Developer_Overview.md',

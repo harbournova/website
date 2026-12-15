@@ -1,6 +1,6 @@
 # HarbourNova project website
 
-Website update: **December 2, 2026**.
+Website update: **December 15, 2026**.
 
 A responsive, pre-release project website for **https://harbournova.org/**,
 hosted through the `harbournova/website` GitHub repository. The site is static
@@ -14,22 +14,14 @@ HN Web Framework release is available yet.
 
 ## Changes in this update
 
-- The homepage lists all nine documents in the public `design/` directory, with
-  a direct GitHub link and a short topic description for each.
-- The list covers Agent Skills, the build toolset and editor integration,
-  HNTest, Number, temporal data types, Local SQL, multiple return values,
-  Tensors, and the post-Beta native performance direction.
-- Three reading cards were added for Agent Skills, HNTest, and post-Beta
-  native performance. Their descriptions summarize the design documents
-  without making new implementation or release-status claims.
-- The build toolset entry includes hnmake, VS Code/VSCodium build controls,
-  the project tree, and the graphical Project Editor with HN Web Foundation.
-- The main navigation on all three pages and the homepage introduction link
-  to the design-document section. The Development section also links directly
-  to the public design directory.
-- The list uses the site's existing responsive reading-card layout.
-- The site checker includes the design directory and all nine document URLs;
-  the delivery manifest records the updated file hashes.
+- The homepage now links to all ten public design documents. The first card
+  in the Design documents section opens
+  [Classes in HarbourNova 1](https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Classes.md).
+- The new card covers typed properties, getters and setters, single inheritance,
+  method overrides, and deterministic object lifetime. It uses the existing
+  responsive layout.
+- The site checker verifies the new link alongside the nine existing document
+  links. The delivery manifest records the updated file hashes.
 
 The existing artwork, domain configuration, page structure, and pre-release
 status are retained. The core and HN Web Framework development repositories
@@ -41,7 +33,7 @@ This update was prepared from the website repository's `main` branch:
 
 ```text
 Repository: https://github.com/harbournova/website
-Commit: bad850ce8fa1f0cff5fadfc0ad26a69d9f2cad48
+Commit: 5e70c76b4d5ffb8a8f22e576aef09e807ecb251b
 ```
 
 The four updated source files were checked against their Git blob hashes
