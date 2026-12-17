@@ -1,0 +1,29 @@
+{
+  "schema": "hn.central.news.v1",
+  "items": [
+    {
+      "id": "hn1-classes",
+      "date": "2026-12-14",
+      "kind": "design",
+      "title": "How classes work in HarbourNova 1",
+      "summary": "See how a single property declaration can describe a stored value, a calculation or a value checked by application code. The article also covers inheritance and object lifetime.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Classes.md"
+    },
+    {
+      "id": "hn1-agent-skills",
+      "date": "2026-12-02",
+      "kind": "design",
+      "title": "Give an AI coding agent the right HN references",
+      "summary": "Explore how HarbourNova Agent Skills can give a coding assistant the language rules, APIs and examples that match the HN release in use.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Agent_Skills_Developer_Overview.md"
+    },
+    {
+      "id": "hn1-build-tools",
+      "date": "2026-11-10",
+      "kind": "design",
+      "title": "From an HN project to a running application",
+      "summary": "Follow an application from its project definition to a build with hnmake. See how the same project fits into VS Code and VSCodium.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Build_Toolset_Developer_Overview.md"
+    }
+  ]
+}

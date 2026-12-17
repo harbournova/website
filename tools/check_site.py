@@ -11,8 +11,10 @@ This checker makes no network requests and writes no files.
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import sys
@@ -20,6 +22,8 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+NEWS = 'news/hn-central-v1.json'
+NEWS_KINDS = {'announcement', 'design', 'release', 'guide', 'video', 'example', 'community'}
 PAGES = ('index.html', 'privacy.html', '404.html')
 EXTERNAL_LINKS = {
     'https://groups.google.com/g/harbournova-users',
@@ -107,8 +111,78 @@ class Document(HTMLParser):
                     self.issues.append(f'Unexpected external asset: {value}')
 
 
+def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    obj: dict[str, object] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f'Duplicate news property {key!r}')
+        obj[key] = value
+    return obj
+
+
+def _news_link(link: str) -> bool:
+    if not link.startswith('https://') or not link.isascii() or any(c in link for c in ' \\<>"'):
+        return False
+    url = urlsplit(link)
+    path = unquote(url.path, errors='strict')
+    if ('\\' in path or '%' in path or '..' in path.split('/') or '.' in path.split('/')
+            or '//' in path or any(ord(c) < 32 or ord(c) == 127 for c in path)):
+        return False
+    if url.netloc == 'harbournova.org':
+        return not url.query and not re.search(
+            r'\.(?:zip|exe|msi|deb|rpm|pkg|dmg|gz|7z|tar|bz2|xz|rar|ps1|bat|sh|cmd)/?$', path, re.I)
+    if url.netloc == 'github.com':
+        return not url.query and bool(re.fullmatch(
+            r'/harbournova/harbournova(?:/(?:tree/main/design|blob/main/design/[A-Za-z0-9_.-]+\.md|releases(?:/tag/[A-Za-z0-9._-]+)?))?/?', path))
+    if url.netloc == 'groups.google.com':
+        return not url.query and bool(re.fullmatch(r'/g/harbournova-users(?:/c/[A-Za-z0-9_-]+)?/?', path))
+    if url.netloc in ('www.youtube.com', 'youtube.com'):
+        return path == '/watch' and bool(re.fullmatch(r'v=[A-Za-z0-9_-]{11}(?:&t=[0-9]+s?)?', url.query))
+    if url.netloc == 'youtu.be':
+        return bool(re.fullmatch(r'/[A-Za-z0-9_-]{11}', path)) and not url.query
+    return False
+
+
+def validate_news(raw: bytes) -> int:
+    """Validate the public HN Central v1 data and return its item count."""
+    if len(raw) > 262144:
+        raise ValueError('News exceeds 256 KiB')
+    try:
+        feed = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique_keys)
+    except RecursionError as exc:
+        raise ValueError('News JSON is too deeply nested') from exc
+    if not isinstance(feed, dict) or set(feed) != {'schema', 'items'} or feed['schema'] != 'hn.central.news.v1':
+        raise ValueError('Expected hn.central.news.v1 with schema and items')
+    items = feed['items']
+    if not isinstance(items, list) or len(items) > 100:
+        raise ValueError('Expected an array of up to 100 news items')
+    ids: set[str] = set()
+    for number, item in enumerate(items, start=1):
+        required = {'id', 'date', 'kind', 'title', 'summary'}
+        if not isinstance(item, dict) or not required <= set(item) <= required | {'url'}:
+            raise ValueError(f'Item {number} needs id, date, kind, title and summary, with an optional url')
+        for key, value in item.items():
+            if (not isinstance(value, str) or not value or value != value.strip() or
+                    re.search(r'[\x00-\x1f\x7f-\x9f\ud800-\udfff\u2028-\u202e\u2066-\u2069]', value)):
+                raise ValueError(f'Item {number} has invalid text in {key}')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', item['id']) or item['id'] in ids:
+            raise ValueError(f'Item {number} needs a valid unique id')
+        ids.add(item['id'])
+        if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', item['date']):
+            raise ValueError(f'Item {number} needs a YYYY-MM-DD date')
+        date.fromisoformat(item['date'])
+        if item['kind'] not in NEWS_KINDS:
+            raise ValueError(f'Item {number} has an unknown kind')
+        if len(item['title']) > 120 or len(item['summary']) > 500:
+            raise ValueError(f'Item {number} exceeds the title or summary limit')
+        if 'url' in item and (len(item['url']) > 2048 or not _news_link(item['url'])):
+            raise ValueError(f'Item {number} needs an approved public HTTPS link')
+    return len(items)
+
+
 def check(verify_manifest: bool) -> list[str]:
     errors: list[str] = []
+    validate_news((ROOT / NEWS).read_bytes())
     docs: dict[str, Document] = {}
     for name in PAGES:
         p = ROOT / name
@@ -235,7 +309,7 @@ def check(verify_manifest: bool) -> list[str]:
             required = set(PAGES) | set(ORIGINAL_LOGO_BLOBS) | {
                 'CNAME', '.nojekyll', 'assets/site.css', 'assets/social-preview.png',
                 'assets/apple-touch-icon.png', 'favicon.ico', 'robots.txt',
-                'sitemap.xml', 'README.md', 'tools/check_site.py',
+                'sitemap.xml', 'README.md', 'tools/check_site.py', 'tools/prepare_news.py', NEWS,
             }
             if listed != required:
                 errors.append(f'Manifest file inventory mismatch: {listed ^ required}')
@@ -257,7 +331,7 @@ def main() -> int:
             print(f'  - {error}', file=sys.stderr)
         return 1
     print('HN_WEBSITE_CHECK_PASSED')
-    print('3 pages; local links and fragments; original logos; canonical domain; no active scripts.')
+    print('3 pages, HN Central news, links, original logos and canonical domain. No active scripts.')
     if args.verify_manifest:
         print('Original delivery manifest: all listed files match SHA-256.')
     print('External URLs, DNS, HTTPS, Google membership and live deployment are not tested here.')

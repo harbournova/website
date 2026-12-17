@@ -1,6 +1,6 @@
 # HarbourNova project website
 
-Website update: **December 16, 2026**.
+Website update: **December 17, 2026**.
 
 A responsive, pre-release project website for **https://harbournova.org/**,
 hosted through the `harbournova/website` GitHub repository. The site is static
@@ -31,6 +31,61 @@ artwork. The site still links to all ten public design documents.
 
 Prepared from [harbournova/website](https://github.com/harbournova/website)
 on `main` at `a0151c5884cd82b79d0db417f1c251e70072d4a5`.
+
+## HN Central news
+
+The public feed is `news/hn-central-v1.json`. GitHub Pages serves it at
+`https://harbournova.org/news/hn-central-v1.json` after deployment. Only
+HN Central reads the file. The homepage and its design cards remain static.
+The starter items use the dates printed on the published articles.
+
+### Publish an item
+
+1. Copy one object in the `items` list. Give a new story a new, permanent
+   `id`. Keep the ID for a spelling correction so the story stays read.
+   Put the newest story first. Use plain English, a calendar date and a
+   verified public link when one exists. Omit `url` for a text-only item.
+2. Save as UTF-8 without a BOM. Run the two commands below from the repo
+   root. On Linux use `python3` in place of `python`.
+3. Review the diff. For a routine news update, commit the JSON file and
+   `manifest.sha256` together through the existing publishing process.
+   Once Pages deploys, check the public URL, then use **Get Latest News
+   from HarbourNova.org** in a version of HN Central that supports it.
+
+```sh
+python tools/prepare_news.py
+python tools/check_site.py --verify-manifest
+```
+
+The first command validates the file and updates only its checksum. The
+second command checks the entire site without writing. Neither command
+uploads anything. A failed feed validation leaves the manifest unchanged.
+
+### Format
+
+Use the existing `hn.central.news.v1` schema. Keep the file within 256 KiB
+and 100 items. A well-formed empty list is allowed. Never put private
+Beta content, account information, tokens or unpublished URLs in this file.
+
+| Field | Rule |
+| --- | --- |
+| `id` | 1–64 lowercase ASCII letters, digits and hyphens, starting with a letter or digit. Unique per story. |
+| `date` | Publication date as YYYY-MM-DD. |
+| `kind` | `announcement`, `design`, `release`, `guide`, `video`, `example` or `community`. |
+| `title` | Plain text, 1–120 characters. |
+| `summary` | Plain text, 1–500 characters. Include the relevant version for a release. |
+| `url` | Optional HTTPS reading or viewing link, up to 2,048 characters. |
+
+Use a public HarbourNova.org page, a document or release page in
+`harbournova/harbournova`, the HarbourNova users group or a direct
+YouTube video link. Use a canonical link without tracking parameters.
+The checker validates link syntax. Verify the destination and its public
+visibility before publishing. An installed release's own notes stay with
+the extension. Example downloads and software updates are independent.
+
+The feed and its checks were prepared against website main at
+`9215f23344efe8b458f494fc166c03e2b2ed3bc5`. They do not change the HTML,
+CSS, artwork, domain or hosting.
 
 ## Maintaining the design-document list
 
@@ -93,6 +148,8 @@ DNS, HTTPS, or the live GitHub Pages deployment.
 - `assets/site.css`: responsive styling and keyboard focus.
 - `assets/images/`: original HarbourNova SVG artwork.
 - `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`: site icons.
+- `news/hn-central-v1.json` supplies public summaries to HN Central.
+- `tools/prepare_news.py` validates a news edit and refreshes its manifest entry.
 - `assets/social-preview.png`: social-sharing image.
 - `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`: hosting and indexing files.
 
