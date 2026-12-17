@@ -39,6 +39,7 @@ EXTERNAL_LINKS = {
     'https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Tensors_HN1_Developer_Article.md',
 }
 ORIGINAL_LOGO_BLOBS = {
+    'assets/images/HarbourNovaLogoBoat.svg': '7bd2ae1cd26b29c3483f3a322079c36435fd182a',
     'assets/images/HarbourNovaLogoBoatTitleHN.svg': 'a9b4e39dc33b3e9417587bf10242bc1e2eddec00',
     'assets/images/HarbourNovaLogoHN.svg': '60badac844bc336fd79bc8a59fa6eb673bc25c2e',
     'assets/favicon.svg': '60badac844bc336fd79bc8a59fa6eb673bc25c2e',

@@ -1,6 +1,6 @@
 # HarbourNova project website
 
-Website update: **December 15, 2026**.
+Website update: **December 16, 2026**.
 
 A responsive, pre-release project website for **https://harbournova.org/**,
 hosted through the `harbournova/website` GitHub repository. The site is static
@@ -12,32 +12,25 @@ The compiler is being developed for free distribution. The public
 design documents now and will host future HN downloads. No public compiler or
 HN Web Framework release is available yet.
 
-## Changes in this update
+## Sky & Jade navigation
 
-- The homepage now links to all ten public design documents. The first card
-  in the Design documents section opens
-  [Classes in HarbourNova 1](https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Classes.md).
-- The new card covers typed properties, getters and setters, single inheritance,
-  method overrides, and deterministic object lifetime. It uses the existing
-  responsive layout.
-- The site checker verifies the new link alongside the nine existing document
-  links. The delivery manifest records the updated file hashes.
+The header stays at the top as the page scrolls. The small sailboat sits
+beside the HarbourNova name. On narrow screens the four section links move
+to a second row. The header height also sets the scroll offset for section
+links and keyboard navigation. Printing keeps the header in the page flow.
 
-The existing artwork, domain configuration, page structure, and pre-release
-status are retained. The core and HN Web Framework development repositories
-remain private.
+The header gradient in `assets/site.css` runs from sky blue (`#DAEEFF`)
+through aqua (`#89DAE7`) to jade (`#37BE8B`). The homepage introduction
+retains its original near-white background, navy heading, teal accents and
+full sailboat artwork. The footer keeps the HN monogram.
+
+The site checker validates the small sailboat alongside the original
+artwork. The site still links to all ten public design documents.
 
 ## Source baseline
 
-This update was prepared from the website repository's `main` branch:
-
-```text
-Repository: https://github.com/harbournova/website
-Commit: 5e70c76b4d5ffb8a8f22e576aef09e807ecb251b
-```
-
-The four updated source files were checked against their Git blob hashes
-before editing.
+Prepared from [harbournova/website](https://github.com/harbournova/website)
+on `main` at `a0151c5884cd82b79d0db417f1c251e70072d4a5`.
 
 ## Maintaining the design-document list
 
