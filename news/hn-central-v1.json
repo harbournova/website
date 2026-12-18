@@ -2,6 +2,30 @@
   "schema": "hn.central.news.v1",
   "items": [
     {
+      "id": "hn1-application-coding-standard",
+      "date": "2026-12-18",
+      "kind": "design",
+      "title": "The HarbourNova Application Coding Standard",
+      "summary": "See how names identify a variable’s scope and datatype, why WorkArea aliases follow a different convention, and how to lay out declarations, comments and preprocessor directives.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Application_Coding_Standard.md"
+    },
+    {
+      "id": "hn1-hnb-modules",
+      "date": "2026-12-18",
+      "kind": "design",
+      "title": "Choosing how to compile and run HarbourNova code",
+      "summary": "Compare standalone HNB Modules, executables with embedded bytecode and generated C. Follow a module from compilation through loading, debugging and replacement.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HNB_Modules_and_Compilation_Options.md"
+    },
+    {
+      "id": "hn1-json",
+      "date": "2026-12-18",
+      "kind": "design",
+      "title": "Working with JSON in HarbourNova 1",
+      "summary": "Follow a small JSON document from text to a native Json value. See which edits a live view reveals, what a snapshot preserves and how to distinguish a missing member from JSON null.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Json_Data_Type.md"
+    },
+    {
       "id": "hn1-classes",
       "date": "2026-12-14",
       "kind": "design",

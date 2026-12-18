@@ -1,6 +1,6 @@
 # HarbourNova project website
 
-Website update: **December 17, 2026**.
+Website update: **December 18, 2026**.
 
 A responsive, pre-release project website for **https://harbournova.org/**,
 hosted through the `harbournova/website` GitHub repository. The site is static
@@ -25,12 +25,15 @@ retains its original near-white background, navy heading, teal accents and
 full sailboat artwork. The footer keeps the HN monogram.
 
 The site checker validates the small sailboat alongside the original
-artwork. The site still links to all ten public design documents.
+artwork. The homepage links to all 13 public design documents. The latest
+three entries in the Design documents section and the HN Central feed cover
+the Application Coding Standard, HNB Modules and compilation options, and
+JSON in HarbourNova 1.
 
 ## Source baseline
 
 Prepared from [harbournova/website](https://github.com/harbournova/website)
-on `main` at `a0151c5884cd82b79d0db417f1c251e70072d4a5`.
+on `main` at `33177001d29c863a76cf3a09e3b92910f5436f9c`.
 
 ## HN Central news
 
