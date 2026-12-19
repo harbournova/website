@@ -1,6 +1,6 @@
 # HarbourNova project website
 
-Website update: **December 18, 2026**.
+Website update: **December 19, 2026**.
 
 A responsive, pre-release project website for **https://harbournova.org/**,
 hosted through the `harbournova/website` GitHub repository. The site is static
@@ -25,15 +25,19 @@ retains its original near-white background, navy heading, teal accents and
 full sailboat artwork. The footer keeps the HN monogram.
 
 The site checker validates the small sailboat alongside the original
-artwork. The homepage links to all 13 public design documents. The latest
-three entries in the Design documents section and the HN Central feed cover
-the Application Coding Standard, HNB Modules and compilation options, and
-JSON in HarbourNova 1.
+artwork. The homepage links to all 23 public design documents in the order
+used by the public repository. The first card compares Harbour Legacy with
+HarbourNova. Jump links lead to the language, data and tools sections of the list.
+
+The HN Central feed includes the ten new articles. The homepage and checker
+use the renamed paths for Classes, JSON, Number, Temporal data types and
+Tensors. The existing Classes and JSON stories keep their original IDs and
+publication dates so readers retain their read status.
 
 ## Source baseline
 
 Prepared from [harbournova/website](https://github.com/harbournova/website)
-on `main` at `33177001d29c863a76cf3a09e3b92910f5436f9c`.
+on `main` at `5fd935df9f0665af558dd5c572f6f9e9aced252d`.
 
 ## HN Central news
 
@@ -86,10 +90,6 @@ The checker validates link syntax. Verify the destination and its public
 visibility before publishing. An installed release's own notes stay with
 the extension. Example downloads and software updates are independent.
 
-The feed and its checks were prepared against website main at
-`9215f23344efe8b458f494fc166c03e2b2ed3bc5`. They do not change the HTML,
-CSS, artwork, domain or hosting.
-
 ## Maintaining the design-document list
 
 The source list is the public
@@ -100,7 +100,9 @@ When a document is added, renamed, or removed:
    document's exact public GitHub path and describe its topic without adding
    implementation-status claims.
 2. Update `EXTERNAL_LINKS` in `tools/check_site.py` to match the linked documents.
-3. Refresh the SHA-256 hashes in `manifest.sha256` for changed files, then run
+3. Check the topic jump links and the article count in the homepage introduction.
+   Update any HN Central story that links to a renamed document. Keep its ID.
+4. Refresh the SHA-256 hashes in `manifest.sha256` for changed files, then run
    the checks below before committing.
 
 Each document link opens in a new tab with `rel="noopener noreferrer"`.

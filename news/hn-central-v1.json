@@ -2,6 +2,86 @@
   "schema": "hn.central.news.v1",
   "items": [
     {
+      "id": "from-harbour-legacy-to-harbournova",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "From Harbour Legacy to HarbourNova",
+      "summary": "Follow one routine from Harbour to HN. Compare Unicode identifiers, function calls, data types, database access and build tools, then work through a migration checklist.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/From_Harbour_Legacy_to_HarbourNova.md"
+    },
+    {
+      "id": "harbournova-preprocessor",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "The HarbourNova preprocessor",
+      "summary": "Change a definition in a header and follow its effect through compilation. See how safe mode works and when a Harbour command can be replaced by native HN syntax.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Preprocessor.md"
+    },
+    {
+      "id": "harbournova-type-system",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "The HarbourNova type system",
+      "summary": "Follow a decimal value through a calculation, a function result and a receiving variable. Find out where rounding occurs and how an omitted argument differs from an explicit NULL.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Type_System.md"
+    },
+    {
+      "id": "harbournova-dataobjects",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "DataObjects in HarbourNova",
+      "summary": "Read one row or several from Local SQL and distinguish an empty result from a failed query. Explore how application-defined properties, sealing and read-only snapshots work.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_DataObjects.md"
+    },
+    {
+      "id": "error-handling-and-exceptions",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "Error handling and exceptions",
+      "summary": "When should a caller inspect an Error result, and when does a handler run? Follow the original failure through a rethrow, cleanup and a Task boundary.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Error_Handling_and_Exceptions.md"
+    },
+    {
+      "id": "text-unicode-and-binary-data",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "Text, Unicode and binary data",
+      "summary": "Compare UTF-8, UTF-16 and UTF-32 measurements for the same text. Work through matching, replacement and file writes, including a binary value with embedded zero bytes.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Text_Unicode_and_Binary_Data.md"
+    },
+    {
+      "id": "native-collections",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "Native collections",
+      "summary": "Use the same input to compare membership, counts and ordering. Follow a capacity-one Queue through a send, a timeout, closure and the final receive.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Native_Collections.md"
+    },
+    {
+      "id": "multithreading-jobs-and-tasks",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "Multithreading, Jobs and Tasks",
+      "summary": "Compare one Task with a Batch of Jobs. See how workers receive inputs, how the caller checks results and failures, and how TaskTimer schedules repeated work.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Multithreading_Jobs_and_Tasks.md"
+    },
+    {
+      "id": "hn-web-foundation",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "HN Web Foundation",
+      "summary": "Inspect a working HTML form and see how HN Web Foundation components are used in DataWharf, the Project Editor, debugger attachment, HN Central and the Local Sandbox.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Web_Foundation.md"
+    },
+    {
+      "id": "hn-central-and-the-local-sandbox",
+      "date": "2026-12-19",
+      "kind": "design",
+      "title": "HN Central and the Local Sandbox",
+      "summary": "Run the console greeting and the two-project Array example. Change a personal copy, inspect a deliberate output mismatch and follow a library call in the debugger.",
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Central_and_the_Local_Sandbox.md"
+    },
+    {
       "id": "hn1-application-coding-standard",
       "date": "2026-12-18",
       "kind": "design",
@@ -21,17 +101,17 @@
       "id": "hn1-json",
       "date": "2026-12-18",
       "kind": "design",
-      "title": "Working with JSON in HarbourNova 1",
+      "title": "Working with JSON in HarbourNova",
       "summary": "Follow a small JSON document from text to a native Json value. See which edits a live view reveals, what a snapshot preserves and how to distinguish a missing member from JSON null.",
-      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Json_Data_Type.md"
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Json_Data_Type.md"
     },
     {
       "id": "hn1-classes",
       "date": "2026-12-14",
       "kind": "design",
-      "title": "How classes work in HarbourNova 1",
+      "title": "How classes work in HarbourNova",
       "summary": "See how a single property declaration can describe a stored value, a calculation or a value checked by application code. The article also covers inheritance and object lifetime.",
-      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Classes.md"
+      "url": "https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Classes.md"
     },
     {
       "id": "hn1-agent-skills",

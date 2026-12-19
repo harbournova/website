@@ -112,66 +112,24 @@
 
     <section id="design" class="section" aria-labelledby="design-title">
       <div class="container">
-        <div class="section-heading heading-row"><div><p class="eyebrow">03 / DESIGN DOCUMENTS</p><h2 id="design-title">Explore the language<br>and toolset.</h2></div><p class="section-note">Developer overviews of the HN programming model, data types, and tools. Read the full documents on GitHub.</p></div>
+        <div class="section-heading heading-row"><div><p class="eyebrow">03 / DESIGN DOCUMENTS</p><h2 id="design-title">Explore the language<br>and toolset.</h2></div><p class="section-note">Explore 23 articles on GitHub. Jump to <a href="#design-language">language and application code</a>, <a href="#design-data">data and collections</a>, or <a href="#design-tools">developer tools</a>.</p></div>
         <div class="reading-grid">
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Application_Coding_Standard.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">WRITING HN CODE</span>
-            <h3>Application Coding Standard</h3>
-            <p>How to name variables and WorkArea aliases, format source code, and distinguish application members from native members.</p>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/From_Harbour_Legacy_to_HarbourNova.md" target="_blank" rel="noopener noreferrer" id="design-language">
+            <span class="card-category">START HERE</span>
+            <h3>From Harbour Legacy to HarbourNova</h3>
+            <p>Compare the same routine in both languages, see how hnmake replaces hbmk2, and plan a migration one step at a time.</p>
             <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HNB_Modules_and_Compilation_Options.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">COMPILATION &amp; RUNTIME</span>
-            <h3>HNB Modules &amp; compilation options</h3>
-            <p>Compare portable HNB bytecode with native builds. See how to debug a module and replace it while an application runs.</p>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Preprocessor.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">SOURCE CODE</span>
+            <h3>The HarbourNova preprocessor</h3>
+            <p>Try a two-file example with headers and conditional compilation, then see how to migrate Harbour commands and expressions.</p>
             <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Json_Data_Type.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">STRUCTURED DATA</span>
-            <h3>JSON in HarbourNova 1</h3>
-            <p>Read and edit JSON with the native Json datatype, preserve exact decimals, and choose between a live view and a snapshot.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Classes.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">OBJECT-ORIENTED PROGRAMMING</span>
-            <h3>Classes in HarbourNova 1</h3>
-            <p>Typed properties with getters and setters, single inheritance, method overrides, and deterministic object lifetime.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Agent_Skills_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">AI-DRIVEN DEVELOPMENT</span>
-            <h3>HarbourNova Agent Skills</h3>
-            <p>Release-specific HN knowledge and workflows for AI development agents to design, write, build, debug, and maintain HarbourNova applications.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Build_Toolset_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">BUILD &amp; EDITORS</span>
-            <h3>Build toolset &amp; editor integration</h3>
-            <p>Projects and hnmake builds in VS Code and VSCodium, with build controls, a searchable project tree, and a graphical Project Editor built with HN Web Foundation components.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HNTest_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">TESTING &amp; QUALITY</span>
-            <h3>HNTest &amp; dependable results</h3>
-            <p>Structured regression testing of the compiler, runtime, and development tools, with test selection, coordinated execution through hnmake, and result validation.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Number_Data_Type.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">EXACT DECIMALS</span>
-            <h3>The Number data type</h3>
-            <p>Exact decimal arithmetic and native Number values across variables, functions, collections, properties, and globals.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HN1_Temporal_Data_Types_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">DATES &amp; TIME</span>
-            <h3>Temporal data types</h3>
-            <p>Dates, times, timestamps, durations, and intervals, with explicit time-zone handling and nanosecond precision.</p>
-            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Local_SQL_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
-            <span class="card-category">APPLICATION DATA</span>
-            <h3>Local SQL</h3>
-            <p>Select, join, and summarize application data through Local SQL over native Cursors.</p>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Type_System.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">LANGUAGE FUNDAMENTALS</span>
+            <h3>The HarbourNova type system</h3>
+            <p>Trace a value from a declaration to a function result. See how HN handles conversions, omitted arguments, and NULL.</p>
             <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
           </a>
           <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Multiple_Returns_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
@@ -180,10 +138,112 @@
             <p>Return related results from functions and methods and receive them through matching-target assignment.</p>
             <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Tensors_HN1_Developer_Article.md" target="_blank" rel="noopener noreferrer">
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Classes.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">OBJECT-ORIENTED PROGRAMMING</span>
+            <h3>Classes in HarbourNova</h3>
+            <p>Typed properties with getters and setters, single inheritance, method overrides, and deterministic object lifetime.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_DataObjects.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">OBJECTS &amp; DATA</span>
+            <h3>DataObjects in HarbourNova</h3>
+            <p>Read a SQL result by property name, create a working DataObject, and see which changes are allowed after sealing it.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Error_Handling_and_Exceptions.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">RECOVERY &amp; DIAGNOSTICS</span>
+            <h3>Error handling &amp; exceptions</h3>
+            <p>Handle returned Errors and raised exceptions, preserve the original cause, and trace a second failure during cleanup.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Application_Coding_Standard.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">WRITING HN CODE</span>
+            <h3>Application Coding Standard</h3>
+            <p>How to name variables and WorkArea aliases, format source code, and distinguish application members from native members.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Number_Data_Type.md" target="_blank" rel="noopener noreferrer" id="design-data">
+            <span class="card-category">EXACT DECIMALS</span>
+            <h3>The Number data type</h3>
+            <p>Exact decimal arithmetic and native Number values across variables, functions, collections, properties, and globals.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Temporal_Data_Types_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">DATES &amp; TIME</span>
+            <h3>Temporal data types</h3>
+            <p>Dates, times, timestamps, durations, and intervals, with explicit time-zone handling and nanosecond precision.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Text_Unicode_and_Binary_Data.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">TEXT &amp; RAW</span>
+            <h3>Text, Unicode &amp; binary data</h3>
+            <p>Count characters and bytes, compare two spellings of an accented letter, and check exactly what a file write stores.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Json_Data_Type.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">STRUCTURED DATA</span>
+            <h3>JSON in HarbourNova</h3>
+            <p>Read and edit JSON with the native Json datatype, preserve exact decimals, and choose between a live view and a snapshot.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Native_Collections.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">COLLECTIONS</span>
+            <h3>Native collections</h3>
+            <p>Compare Sets and CountedSets, remove items from a Stack or Deque, and follow a message through a bounded Queue.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Tensors_Developer_Article.md" target="_blank" rel="noopener noreferrer">
             <span class="card-category">COLLECTIONS</span>
             <h3>Tensors</h3>
             <p>Native collections with an explicit shape, adaptable dense or sparse storage, and dictionary encoding.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Local_SQL_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">APPLICATION DATA</span>
+            <h3>Local SQL</h3>
+            <p>Select, join, and summarize application data through Local SQL over native Cursors.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Multithreading_Jobs_and_Tasks.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">CONCURRENCY</span>
+            <h3>Multithreading, Jobs &amp; Tasks</h3>
+            <p>Start a Task, collect results from a Batch of Jobs, limit concurrent work, and distinguish a timeout from cancellation.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Build_Toolset_Developer_Overview.md" target="_blank" rel="noopener noreferrer" id="design-tools">
+            <span class="card-category">BUILD &amp; EDITORS</span>
+            <h3>Build toolset &amp; editor integration</h3>
+            <p>Projects and hnmake builds in VS Code and VSCodium, with build controls, a searchable project tree, and a graphical Project Editor built with HN Web Foundation components.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HNB_Modules_and_Compilation_Options.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">COMPILATION &amp; RUNTIME</span>
+            <h3>HNB Modules &amp; compilation options</h3>
+            <p>Compare portable HNB bytecode with native builds. See how to debug a module and replace it while an application runs.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Web_Foundation.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">WEB COMPONENTS</span>
+            <h3>HN Web Foundation</h3>
+            <p>Follow a form from field entry to submission and see which HNWF components DataWharf and the HarbourNova editor share.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Central_and_the_Local_Sandbox.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">HANDS-ON EXAMPLES</span>
+            <h3>HN Central &amp; the Local Sandbox</h3>
+            <p>Open the two supplied examples in VS Code or VSCodium, make a personal copy, debug it, and compare its output.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_HNTest_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">TESTING &amp; QUALITY</span>
+            <h3>HNTest &amp; dependable results</h3>
+            <p>Structured regression testing of the compiler, runtime, and development tools, with test selection, coordinated execution through hnmake, and result validation.</p>
+            <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Agent_Skills_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
+            <span class="card-category">AI-DRIVEN DEVELOPMENT</span>
+            <h3>HarbourNova Agent Skills</h3>
+            <p>Release-specific HN knowledge and workflows for AI development agents to design, write, build, debug, and maintain HarbourNova applications.</p>
             <span class="reading-footer">Read on GitHub <span aria-hidden="true">↗</span></span>
           </a>
           <a class="reading-card" href="https://github.com/harbournova/harbournova/blob/main/design/HarbourNova_Post_Beta_Native_Performance_Developer_Overview.md" target="_blank" rel="noopener noreferrer">
